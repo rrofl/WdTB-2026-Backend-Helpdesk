@@ -29,9 +29,9 @@ insert into tickets (title, description, status, created_at, asset_tag, operatin
 
 -- ===== LAB 03 · technicians (relacja jeden-do-jednego z user_account) =====
 insert into technicians (full_name, phone, specialization, hired_on, user_account_id) values
-    ('Krzysztof Nowak', '+48 601 100 201', 'Sieci i VPN',                '2023-02-01', 5),
-    ('Artur Zieliński',  '+48 601 100 202', 'Sprzęt IT i peryferia',      '2024-06-15', 6),
-    ('Karim Hassan',     '+48 601 100 203', 'Active Directory i dostępy', '2025-09-01', 7),
+    ('Krzysztof Nowak', '+48 601 100 201', 'Oprogramowanie biurowe',                '2023-02-01', 5),
+    ('Artur Zieliński',  '+48 601 100 202', 'Oprogramowanie biurowe',      '2024-06-15', 6),
+    ('Karim Hassan',     '+48 601 100 203', 'Sieci i VPN', '2025-09-01', 7),
     ('Ola Kowalska',     '+48 601 100 204', 'Oprogramowanie biurowe',     '2022-11-10', 1);
 
 -- ===== LAB 02 · ticket_comments =====
