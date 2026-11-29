@@ -16,4 +16,6 @@ public interface TicketAssignmentRepository extends JpaRepository<TicketAssignme
     List<TicketAssignment> findByTechnician_FullName(String fullName);
 
     List<TicketAssignment> findByTicket_Status(TicketStatus status);
+
+    List<TicketAssignment> findByTechnician_SpecializationOrderByAssignedAtDesc(String specialization);
 }
