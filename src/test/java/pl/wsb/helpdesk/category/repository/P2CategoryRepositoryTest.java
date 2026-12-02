@@ -1,29 +1,31 @@
 package pl.wsb.helpdesk.category.repository;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.util.Assert;
-import pl.wsb.helpdesk.assignment.entity.TicketAssignment;
 import pl.wsb.helpdesk.category.entity.Category;
 
-import java.util.Comparator;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * P2: zapytanie JPQL z JOIN (bez GROUP BY).
+ * Dane z {@code src/main/resources/data.sql}.
+ */
 @DataJpaTest
 class P2CategoryRepositoryTest {
 
     @Autowired
-    CategoryRepository categoryRepository;
+    private CategoryRepository categoryRepository;
 
     @Test
-    void findCategoriesWithOpenedStatusesTickets()
-    {
+    @DisplayName("P2 Kategorie, w których jest co najmniej jedno zgłoszenie o statusie OPEN, każda raz")
+    void p2CategoriesWithOpenTickets() {
         List<Category> found = categoryRepository.findCategoriesWithOpenedStatusesTickets();
 
         assertThat(found).hasSize(1);
+        assertThat(found).extracting(Category::getName).containsExactly("Sieć i VPN");
     }
 }
